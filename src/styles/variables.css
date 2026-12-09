@@ -1,0 +1,60 @@
+/* Tokens de diseño: todos los componentes usan estas variables, nunca colores sueltos. */
+:root {
+  /* Paleta (sugerida en la prueba: azul marino + gris + turquesas) */
+  --color-primary: #102e40;
+  --color-primary-light: #1d4a63;
+  --color-accent: #1ba39c;
+  --color-accent-dark: #148079;
+  --color-gray: #c7d2d9;
+  --color-gray-light: #eef2f4;
+  --color-bg: #f8fafb;
+  --color-surface: #ffffff;
+  --color-text: #1c2b33;
+  --color-text-muted: #5b6b75;
+  --color-border: #dde4e8;
+
+  /* Estados de ticket */
+  --color-status-open: #1ba39c;
+  --color-status-progress: #e0a800;
+  --color-status-resolved: #2e7d32;
+  --color-status-closed: #7a8891;
+
+  /* Prioridades */
+  --color-priority-low: #7a8891;
+  --color-priority-medium: #1d6fa5;
+  --color-priority-high: #e07b00;
+  --color-priority-critical: #c62828;
+
+  --color-danger: #c62828;
+  --color-success: #2e7d32;
+
+  /* Tipografía */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --font-size-2xl: clamp(2rem, 5vw, 3.25rem);
+
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Bordes y sombras */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgb(16 46 64 / 0.08);
+  --shadow-md: 0 6px 20px rgb(16 46 64 / 0.12);
+
+  /* Layout */
+  --container-width: 1120px;
+  --header-height: 64px;
+  --transition: 150ms ease;
+}
