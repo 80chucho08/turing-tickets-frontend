@@ -1,0 +1,10 @@
+/* El footer siempre queda abajo aunque la página tenga poco contenido. */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.layout__main {
+  flex: 1;
+}
