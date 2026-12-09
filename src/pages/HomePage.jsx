@@ -1,10 +1,27 @@
-// Placeholder: la landing (hero, lista, CTA, precios) se construye en F3 y F5.
+import CtaSplit from '../components/CtaSplit/CtaSplit'
+import Hero from '../components/Hero/Hero'
+import Pricing from '../components/Pricing/Pricing'
+import SectionHeader from '../components/SectionHeader/SectionHeader'
+
+// Orden del wireframe B: hero · lista de tickets · CTA dividido · precios (el footer va en el Layout).
 function HomePage() {
   return (
-    <section className="container">
-      <h1>Turing Tickets</h1>
-      <p>Soporte TI sin fricción.</p>
-    </section>
+    <>
+      <Hero />
+
+      {/* Placeholder: en F5 esta sección se llena desde la API con filtros y paginación. */}
+      <section id="tickets" className="container" aria-labelledby="tickets-title" style={{ paddingTop: 'var(--space-16)' }}>
+        <SectionHeader
+          titleId="tickets-title"
+          eyebrow="Tickets"
+          title="Tus incidencias, en un solo lugar"
+          description="Próximamente: la lista de tickets desde la API."
+        />
+      </section>
+
+      <CtaSplit />
+      <Pricing />
+    </>
   )
 }
 

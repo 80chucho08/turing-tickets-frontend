@@ -1,0 +1,23 @@
+.section-header {
+  max-width: 60ch;
+  margin: 0 auto var(--space-8);
+  text-align: center;
+}
+
+.section-header__eyebrow {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+}
+
+.section-header__title {
+  font-size: var(--font-size-xl);
+}
+
+.section-header__description {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+}

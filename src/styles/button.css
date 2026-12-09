@@ -1,0 +1,75 @@
+/* Bloque BEM global para botones y enlaces con forma de botón. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button--primary {
+  background-color: var(--color-accent);
+  color: #fff;
+}
+
+.button--primary:hover:not(:disabled) {
+  background-color: var(--color-accent-dark);
+}
+
+.button--secondary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.button--secondary:hover:not(:disabled) {
+  background-color: var(--color-primary-light);
+}
+
+/* Borde sobre fondo claro */
+.button--outline {
+  border-color: var(--color-primary);
+  background: none;
+  color: var(--color-primary);
+}
+
+.button--outline:hover:not(:disabled) {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+/* Borde sobre fondo oscuro */
+.button--outline-light {
+  border-color: var(--color-gray);
+  background: none;
+  color: #fff;
+}
+
+.button--outline-light:hover:not(:disabled) {
+  background-color: rgb(255 255 255 / 0.1);
+}
+
+.button--danger {
+  background-color: var(--color-danger);
+  color: #fff;
+}
+
+.button--small {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+.button--block {
+  width: 100%;
+}
