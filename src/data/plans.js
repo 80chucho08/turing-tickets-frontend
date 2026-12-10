@@ -23,7 +23,7 @@ export const PLANS = [
     description: 'Para áreas de TI que necesitan priorizar y asignar.',
     monthlyPrice: 499,
     featured: true,
-    cta: 'Probar Pro',
+    cta: 'Contactar',
     features: [
       { text: 'Hasta 50 usuarios', included: true },
       { text: 'Tickets ilimitados', included: true },

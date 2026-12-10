@@ -9,26 +9,22 @@ function getMonthlyPrice(monthlyPrice, billing) {
   return billing === 'annual' ? Math.round(monthlyPrice * (1 - ANNUAL_DISCOUNT)) : monthlyPrice
 }
 
+/** Plan del wireframe: círculo con nombre y precio, y el detalle debajo. */
 function PlanCard({ plan, billing }) {
   const price = getMonthlyPrice(plan.monthlyPrice, billing)
 
   return (
     <article className={`plan-card ${plan.featured ? 'plan-card--featured' : ''}`}>
-      {plan.featured && <p className="plan-card__badge">Más popular</p>}
+      <div className="plan-card__circle">
+        {plan.featured && <p className="plan-card__badge">Más popular</p>}
+        <h3 className="plan-card__name">{plan.name}</h3>
+        <p className="plan-card__price">
+          {price === 0 ? 'Gratis' : currency.format(price)}
+          {price > 0 && <span className="plan-card__period">/mes</span>}
+        </p>
+      </div>
 
-      <h3 className="plan-card__name">{plan.name}</h3>
       <p className="plan-card__description">{plan.description}</p>
-
-      <p className="plan-card__price">
-        {price === 0 ? (
-          'Gratis'
-        ) : (
-          <>
-            {currency.format(price)}
-            <span className="plan-card__period"> /mes</span>
-          </>
-        )}
-      </p>
       {price > 0 && billing === 'annual' && (
         <p className="plan-card__note">Facturado anual: {currency.format(price * 12)}</p>
       )}
@@ -45,10 +41,7 @@ function PlanCard({ plan, billing }) {
         ))}
       </ul>
 
-      <Link
-        to="/register"
-        className={`button button--block ${plan.featured ? 'button--primary' : 'button--outline'}`}
-      >
+      <Link to="/register" className={`button button--small ${plan.featured ? 'button--primary' : 'button--outline'}`}>
         {plan.cta}
       </Link>
     </article>
