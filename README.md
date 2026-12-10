@@ -4,6 +4,11 @@ Interfaz web de un sistema de **tickets de soporte TI**: landing basada en el **
 
 La API está en [turing-tickets-backend](https://github.com/80chucho08/turing-tickets-backend).
 
+- **Sitio en producción:** https://turing-tickets-frontend.vercel.app
+- **API en producción:** https://turing-tickets-api.onrender.com · [Swagger](https://turing-tickets-api.onrender.com/docs)
+
+> La API está en el plan gratuito de Render: si lleva un rato sin uso, la primera petición tarda unos 50 segundos mientras se despierta.
+
 ## Funcionalidades
 
 - **Landing (wireframe B):** hero, lista de tickets desde la API, bloque CTA dividido, 3 planes de precios con cambio mensual/anual y footer.
@@ -93,6 +98,10 @@ Los crea el seed del backend.
 - **Componentes:** cada uno en su carpeta con su `.jsx` y su `.css`; las páginas solo componen secciones y manejan la navegación.
 - **CSS con BEM:** bloques como `ticket-card`, `ticket-card__title`, `ticket-card--large`; los colores, espacios y radios salen de variables en `styles/variables.css`.
 - **HTML semántico y accesibilidad:** `header`, `main`, `section`, `article`, `nav`; etiquetas en todos los campos, `aria-live` en avisos, foco visible y `<dialog>` nativo para confirmar acciones destructivas.
+
+## Deploy
+
+Desplegado en [Vercel](https://vercel.com) con el preset de Vite y la variable `VITE_API_URL` apuntando a la API de Render. El archivo [`vercel.json`](vercel.json) redirige todas las rutas a `index.html` para que React Router resuelva rutas como `/tickets/5` al recargar o abrir un enlace directo.
 
 ## Estructura de carpetas
 
