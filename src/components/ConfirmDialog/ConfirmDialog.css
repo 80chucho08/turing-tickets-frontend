@@ -1,0 +1,29 @@
+.confirm-dialog {
+  width: min(100% - 2 * var(--space-4), 420px);
+  margin: auto; /* el reset global quita el centrado nativo del <dialog> */
+  padding: var(--space-6);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.confirm-dialog::backdrop {
+  background-color: rgb(16 46 64 / 0.5);
+}
+
+.confirm-dialog__title {
+  font-size: var(--font-size-lg);
+}
+
+.confirm-dialog__message {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.confirm-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}

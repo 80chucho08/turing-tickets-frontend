@@ -1,0 +1,45 @@
+.admin-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.admin-panel__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-lg);
+}
+
+.admin-panel__tag {
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: #fff;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.admin-panel__form {
+  gap: var(--space-3);
+}
+
+/* Acción destructiva: discreta hasta que se enfoca o se pasa el mouse */
+.admin-panel__delete {
+  align-self: center;
+  padding: var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--color-danger);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.admin-panel__delete:hover:not(:disabled) {
+  color: #8e1c1c;
+}

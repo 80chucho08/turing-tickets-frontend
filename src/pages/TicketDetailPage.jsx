@@ -1,6 +1,8 @@
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 
 import { ticketsApi } from '../api/tickets'
+import AdminPanel from '../components/AdminPanel/AdminPanel'
 import { PriorityBadge, StatusBadge } from '../components/Badge/Badge'
 import CommentThread from '../components/CommentThread/CommentThread'
 import { useApiQuery } from '../hooks/useApiQuery'
@@ -12,14 +14,26 @@ import './TicketDetailPage.css'
 function TicketDetailPage() {
   const { ticketId } = useParams()
   const location = useLocation()
+  const navigate = useNavigate()
   const { isAdmin } = useAuth()
+  const [notice, setNotice] = useState(location.state?.created ? 'created' : '')
   const isValidId = /^\d+$/.test(ticketId)
 
-  const { data: ticket, error, isLoading, reload } = useApiQuery(
+  const { data, error, reload } = useApiQuery(
     (signal) => ticketsApi.get(ticketId, { signal }),
     `ticket-${ticketId}`,
-    { enabled: isValidId },
+    // keepPreviousData: al guardar cambios el ticket se recarga sin pantalla de "Cargando…".
+    { enabled: isValidId, keepPreviousData: true },
   )
+  // Con keepPreviousData podría quedar un ticket anterior en memoria: solo vale si es el de la URL.
+  const ticket = data?.id === Number(ticketId) ? data : null
+
+  const handleUpdated = (message) => {
+    setNotice(message)
+    reload()
+  }
+
+  const handleDeleted = () => navigate('/#tickets', { replace: true })
 
   if (!isValidId || error?.status === 404) return <NotFoundPage />
 
@@ -43,7 +57,7 @@ function TicketDetailPage() {
     )
   }
 
-  if (isLoading || !ticket) {
+  if (!ticket) {
     return (
       <section className="page container">
         <p className="page__status" role="status">
@@ -59,9 +73,9 @@ function TicketDetailPage() {
         ← Volver a {isAdmin ? 'los tickets' : 'mis tickets'}
       </Link>
 
-      {location.state?.created && (
+      {notice && (
         <p className="ticket-detail__notice" role="status">
-          ✓ Ticket #{ticket.id} creado. Te avisaremos por aquí cuando haya avances.
+          ✓ {notice === 'created' ? `Ticket #${ticket.id} creado. Te avisaremos por aquí cuando haya avances.` : notice}
         </p>
       )}
 
@@ -113,7 +127,10 @@ function TicketDetailPage() {
               </dd>
             </div>
           </dl>
-          {/* F7: aquí van las acciones del admin (estado, asignación, eliminar). */}
+          {isAdmin && (
+            // key: al cambiar updated_at (después de guardar) el panel se reinicia con los datos nuevos.
+            <AdminPanel key={ticket.updated_at} ticket={ticket} onUpdated={handleUpdated} onDeleted={handleDeleted} />
+          )}
         </aside>
       </div>
     </article>
