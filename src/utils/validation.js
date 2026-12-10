@@ -9,6 +9,25 @@ export function validateLogin({ email, password }) {
   return errors
 }
 
+export function validateTicket({ title, description, category_id }) {
+  const errors = {}
+  const cleanTitle = title.trim()
+  const cleanDescription = description.trim()
+  if (cleanTitle.length < 5) errors.title = 'Debe tener al menos 5 caracteres.'
+  else if (cleanTitle.length > 150) errors.title = 'Debe tener como máximo 150 caracteres.'
+  if (cleanDescription.length < 10) errors.description = 'Describe el problema con al menos 10 caracteres.'
+  else if (cleanDescription.length > 5000) errors.description = 'Debe tener como máximo 5000 caracteres.'
+  if (!category_id) errors.category_id = 'Selecciona una categoría.'
+  return errors
+}
+
+export function validateComment(body) {
+  const clean = body.trim()
+  if (!clean) return 'Escribe un comentario.'
+  if (clean.length > 2000) return 'Debe tener como máximo 2000 caracteres.'
+  return ''
+}
+
 export function validateRegister({ name, email, password, confirmPassword }) {
   const errors = {}
   if (name.trim().length < 2) errors.name = 'Debe tener al menos 2 caracteres.'

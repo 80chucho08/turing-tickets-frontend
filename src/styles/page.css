@@ -1,0 +1,49 @@
+/* Bloque BEM global para páginas internas (crear ticket, detalle). */
+.page {
+  padding-block: var(--space-8) var(--space-12);
+}
+
+.page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page__back:hover {
+  text-decoration: underline;
+}
+
+.page__title {
+  font-size: var(--font-size-xl);
+}
+
+.page__subtitle {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.page__card {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Estado de carga / error a página completa */
+.page__status {
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.page__status-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
