@@ -12,9 +12,8 @@ import TicketCard from '../TicketCard/TicketCard'
 import TicketFilters from '../TicketFilters/TicketFilters'
 import './TicketsSection.css'
 
-// Wireframe B: 3 tarjetas grandes + 4 chicas por página.
-const LARGE_COUNT = 3
-const PAGE_SIZE = 7
+// Dos filas de 3 tarjetas del mismo tamaño por página.
+const PAGE_SIZE = 6
 const EMPTY_FILTERS = { search: '', category_id: '', status: '', priority: '' }
 
 function TicketsSection() {
@@ -48,8 +47,6 @@ function TicketsSection() {
   const handlePageChange = (newPage) => setPage(newPage)
 
   const tickets = data?.items ?? []
-  const largeTickets = tickets.slice(0, LARGE_COUNT)
-  const smallTickets = tickets.slice(LARGE_COUNT)
 
   return (
     <section id="tickets" className="tickets-section" aria-labelledby="tickets-title">
@@ -105,8 +102,8 @@ function TicketsSection() {
                 </button>
               </div>
             ) : !data ? (
-              <ul className="tickets-section__grid tickets-section__grid--large" aria-hidden="true">
-                {Array.from({ length: LARGE_COUNT }, (_, index) => (
+              <ul className="tickets-section__grid" aria-hidden="true">
+                {Array.from({ length: PAGE_SIZE }, (_, index) => (
                   <li key={index} className="tickets-section__skeleton" />
                 ))}
               </ul>
@@ -117,23 +114,13 @@ function TicketsSection() {
             ) : (
               // aria-busy + opacidad: se ve que está cargando sin quitar la página anterior.
               <div className={`tickets-section__results ${isLoading ? 'tickets-section__results--loading' : ''}`} aria-busy={isLoading}>
-                <ul className="tickets-section__grid tickets-section__grid--large">
-                  {largeTickets.map((ticket) => (
+                <ul className="tickets-section__grid">
+                  {tickets.map((ticket) => (
                     <li key={ticket.id}>
                       <TicketCard ticket={ticket} variant="large" showAuthor={isAdmin} />
                     </li>
                   ))}
                 </ul>
-
-                {smallTickets.length > 0 && (
-                  <ul className="tickets-section__grid tickets-section__grid--small">
-                    {smallTickets.map((ticket) => (
-                      <li key={ticket.id}>
-                        <TicketCard ticket={ticket} variant="small" showAuthor={isAdmin} />
-                      </li>
-                    ))}
-                  </ul>
-                )}
 
                 <Pagination page={data.page} pages={data.pages} onPageChange={handlePageChange} />
               </div>

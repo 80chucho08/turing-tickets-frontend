@@ -16,7 +16,7 @@
   color: var(--color-text-muted);
 }
 
-/* Grandes: 1 col móvil · 3 col desktop. Chicas: 1 · 2 · 4 */
+/* 1 col móvil · 2 col tablet · 3 col desktop (dos filas de 3) */
 .tickets-section__grid {
   display: grid;
   gap: var(--space-4);
@@ -24,23 +24,15 @@
   list-style: none;
 }
 
-.tickets-section__grid + .tickets-section__grid {
-  margin-top: var(--space-4);
-}
-
 @media (min-width: 600px) {
-  .tickets-section__grid--small {
+  .tickets-section__grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 900px) {
-  .tickets-section__grid--large {
+  .tickets-section__grid {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .tickets-section__grid--small {
-    grid-template-columns: repeat(4, 1fr);
   }
 }
 
