@@ -1,0 +1,49 @@
+.ticket-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+/* Móvil: un control por renglón · tablet en adelante: en línea */
+.ticket-filters__row {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .ticket-filters__row {
+    grid-template-columns: 1fr auto auto auto;
+    align-items: center;
+  }
+}
+
+.ticket-filters__chips {
+  display: flex;
+  gap: var(--space-2);
+  /* En móvil los chips se desplazan horizontalmente en vez de ocupar varias líneas */
+  overflow-x: auto;
+  padding-bottom: var(--space-1);
+}
+
+.ticket-filters__chip {
+  flex-shrink: 0;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.ticket-filters__chip:hover {
+  border-color: var(--color-accent);
+}
+
+.ticket-filters__chip--active {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: #fff;
+}

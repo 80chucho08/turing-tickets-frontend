@@ -1,0 +1,62 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.125rem var(--space-3);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* Estado: fondo sólido */
+.badge--status-abierto {
+  background-color: var(--color-status-open);
+  color: #fff;
+}
+
+.badge--status-en_progreso {
+  background-color: var(--color-status-progress);
+  color: var(--color-text);
+}
+
+.badge--status-resuelto {
+  background-color: var(--color-status-resolved);
+  color: #fff;
+}
+
+.badge--status-cerrado {
+  background-color: var(--color-status-closed);
+  color: #fff;
+}
+
+/* Prioridad: borde + punto de color, para distinguirla del estado */
+.badge[class*='badge--priority-'] {
+  border: 1px solid currentColor;
+  background-color: var(--color-surface);
+}
+
+.badge[class*='badge--priority-']::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.badge--priority-baja {
+  color: var(--color-priority-low);
+}
+
+.badge--priority-media {
+  color: var(--color-priority-medium);
+}
+
+.badge--priority-alta {
+  color: var(--color-priority-high);
+}
+
+.badge--priority-critica {
+  color: var(--color-priority-critical);
+}

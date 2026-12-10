@@ -1,4 +1,4 @@
-// Planes de soporte: contenido fijo del front (decisión del Día 1, no viven en la BD).
+// Planes de soporte: contenido fijo del front (decisión que tome el Día 1, no viven en la BD, solo es para la landing).
 export const ANNUAL_DISCOUNT = 0.2
 
 export const PLANS = [
