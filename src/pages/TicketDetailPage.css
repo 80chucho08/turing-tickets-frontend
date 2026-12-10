@@ -26,7 +26,7 @@
   margin-top: var(--space-3);
 }
 
-/* Móvil: datos arriba y luego contenido · desktop: contenido + columna lateral */
+/* Móvil: descripción → datos/gestión → comentarios · desktop: contenido + columna lateral */
 .ticket-detail__layout {
   display: grid;
   gap: var(--space-6);
@@ -40,6 +40,15 @@
 }
 
 @media (max-width: 899px) {
+  /* display: contents "aplana" la columna principal para poder intercalar la lateral */
+  .ticket-detail__main {
+    display: contents;
+  }
+
+  .ticket-detail__description-card {
+    order: -2;
+  }
+
   .ticket-detail__aside {
     order: -1;
   }

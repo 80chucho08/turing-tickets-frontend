@@ -38,6 +38,13 @@
   transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
+/* Pantallas táctiles: área de toque más cómoda */
+@media (pointer: coarse) {
+  .ticket-filters__chip {
+    min-height: 40px;
+  }
+}
+
 .ticket-filters__chip:hover {
   border-color: var(--color-accent);
 }

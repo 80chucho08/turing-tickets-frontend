@@ -90,7 +90,7 @@ function TicketDetailPage() {
 
       <div className="ticket-detail__layout">
         <div className="ticket-detail__main">
-          <section className="page__card" aria-labelledby="description-title">
+          <section className="page__card ticket-detail__description-card" aria-labelledby="description-title">
             <h2 id="description-title" className="ticket-detail__section-title">
               Descripción
             </h2>
