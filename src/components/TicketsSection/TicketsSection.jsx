@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { ticketsApi } from '../../api/tickets'
@@ -20,7 +20,6 @@ const EMPTY_FILTERS = { search: '', category_id: '', status: '', priority: '' }
 function TicketsSection() {
   const { user, isAuthenticated, isAdmin, isLoading: isAuthLoading } = useAuth()
   const { categories, statuses, priorities } = useCatalogs()
-  const sectionRef = useRef(null)
 
   const [filters, setFilters] = useState(EMPTY_FILTERS)
   const [page, setPage] = useState(1)
@@ -45,17 +44,15 @@ function TicketsSection() {
     setPage(1)
   }
 
-  const handlePageChange = (newPage) => {
-    setPage(newPage)
-    sectionRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }
+  // Cambiar de página no mueve el scroll: el usuario se queda junto a la paginación.
+  const handlePageChange = (newPage) => setPage(newPage)
 
   const tickets = data?.items ?? []
   const largeTickets = tickets.slice(0, LARGE_COUNT)
   const smallTickets = tickets.slice(LARGE_COUNT)
 
   return (
-    <section id="tickets" ref={sectionRef} className="tickets-section" aria-labelledby="tickets-title">
+    <section id="tickets" className="tickets-section" aria-labelledby="tickets-title">
       <div className="container">
         <SectionHeader
           titleId="tickets-title"

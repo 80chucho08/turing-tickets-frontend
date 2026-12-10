@@ -1,39 +1,58 @@
+/*
+ * Diseño del wireframe: marco oscuro, bloque oscuro con el título arriba,
+ * badges + descripción en el cuerpo y un pie con la categoría como píldora.
+ * Solo CSS: el orden visual se ajusta con `order`, el HTML no cambia.
+ */
 .ticket-card {
+  --card-pad: var(--space-4);
+
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   height: 100%;
-  padding: var(--space-4);
+  padding: var(--card-pad);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
   transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
 }
 
 .ticket-card:hover,
 .ticket-card:focus-within {
-  border-color: var(--color-accent);
+  border-color: var(--color-primary);
   box-shadow: var(--shadow-md);
   transform: translateY(-2px);
 }
 
+/* Foco con teclado: anillo del color de acento alrededor de toda la tarjeta */
+.ticket-card:has(.ticket-card__link:focus-visible) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 .ticket-card--large {
-  padding: var(--space-6);
-  border-top: 4px solid var(--color-accent);
+  --card-pad: 1.25rem;
 }
 
-.ticket-card__badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
+/* Bloque oscuro superior con el título */
 .ticket-card__title {
+  order: -1;
+  display: flex;
+  align-items: flex-end;
+  min-height: 3.75rem;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  /* Degradado sutil sobre el azul de la marca para que no se vea como un bloque plano */
+  background-image: linear-gradient(135deg, var(--color-primary) 0%, #1d4a63 100%);
+  color: #fff;
   font-size: var(--font-size-base);
 }
 
 .ticket-card--large .ticket-card__title {
+  min-height: 6rem;
+  padding: var(--space-4) 1.25rem;
   font-size: var(--font-size-lg);
 }
 
@@ -54,22 +73,42 @@
   outline: none;
 }
 
+/* Fila de badges: estado a la izquierda, prioridad a la derecha */
+.ticket-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
 .ticket-card__description {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   line-clamp: 3;
-  color: var(--color-text-muted);
+  color: var(--color-text);
 }
 
+/* Pie de borde a borde, separado por una línea */
 .ticket-card__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
-  margin-top: auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1) var(--space-3);
+  margin: auto calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad));
+  padding: var(--space-3) var(--card-pad);
+  border-top: 1px solid var(--color-border);
+  border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px);
+  background-color: #f7f9fa;
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
+}
+
+/* La categoría queda a la izquierda; el resto se alinea a la derecha */
+.ticket-card__meta-item:first-child {
+  margin-right: auto;
 }
 
 .ticket-card__meta-item dd {
@@ -77,6 +116,9 @@
 }
 
 .ticket-card__category {
+  padding: 0.125rem var(--space-3);
+  border-radius: 999px;
+  background-color: rgb(27 163 156 / 0.12);
+  color: var(--color-accent-dark);
   font-weight: 600;
-  color: var(--color-primary);
 }
