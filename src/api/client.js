@@ -12,6 +12,34 @@ export class ApiError extends Error {
   }
 }
 
+// Se llama cuando la API rechaza el token (expiró o es inválido). Lo registra el AuthProvider.
+let onUnauthorized = null
+export function setUnauthorizedHandler(handler) {
+  onUnauthorized = handler
+}
+
+/** Traduce los errores de validación de Pydantic (vienen en inglés) a mensajes en español. */
+function translateValidationError(err) {
+  const ctx = err.ctx ?? {}
+  switch (err.type) {
+    case 'missing':
+      return 'Este campo es obligatorio.'
+    case 'string_too_short':
+      return ctx.min_length === 1 ? 'Este campo es obligatorio.' : `Debe tener al menos ${ctx.min_length} caracteres.`
+    case 'string_too_long':
+      return `Debe tener como máximo ${ctx.max_length} caracteres.`
+    case 'greater_than':
+      return 'Selecciona una opción válida.'
+    case 'enum':
+      return 'Selecciona una opción válida.'
+    case 'value_error':
+      // Los validadores propios ya traen el mensaje en español: "Value error, <mensaje>"
+      return err.msg.includes('email') ? 'Escribe un email válido.' : err.msg.replace(/^Value error, /, '')
+    default:
+      return err.msg
+  }
+}
+
 /**
  * FastAPI regresa `detail` como texto (errores propios) o como lista (validación de Pydantic).
  * Lo convertimos a un mensaje legible y a un objeto { campo: mensaje } para los formularios.
@@ -23,7 +51,7 @@ function parseErrorDetail(detail) {
     const fieldErrors = {}
     for (const err of detail) {
       const field = err.loc?.at(-1)
-      if (field && !fieldErrors[field]) fieldErrors[field] = err.msg
+      if (field && !fieldErrors[field]) fieldErrors[field] = translateValidationError(err)
     }
     return { message: 'Revisa los datos del formulario.', fieldErrors }
   }
@@ -71,6 +99,9 @@ export async function apiClient(path, { method = 'GET', body, params, signal } =
   const data = await response.json().catch(() => null)
 
   if (!response.ok) {
+    // Token vencido o inválido: cerramos la sesión (no aplica al login con contraseña incorrecta).
+    if (response.status === 401 && token) onUnauthorized?.()
+
     const { message, fieldErrors } = parseErrorDetail(data?.detail)
     throw new ApiError(response.status, message, fieldErrors)
   }

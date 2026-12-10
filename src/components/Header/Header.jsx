@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 
+import { useAuth } from '../../hooks/useAuth'
 import './Header.css'
 
 // Las anclas (#) usan Link: NavLink solo compara la ruta y las marcaría
@@ -11,8 +12,16 @@ const NAV_LINKS = [
 ]
 
 function Header() {
+  const { user, isAuthenticated, isAdmin, isLoading, logout } = useAuth()
+  const navigate = useNavigate()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const closeMenu = () => setIsMenuOpen(false)
+
+  const handleLogout = () => {
+    logout()
+    closeMenu()
+    navigate('/')
+  }
 
   return (
     <header className="header">
@@ -49,15 +58,31 @@ function Header() {
             ))}
           </ul>
 
-          {/* En F4 estos botones cambian según la sesión (Mis tickets / Cerrar sesión). */}
-          <div className="header__actions">
-            <Link to="/login" className="header__button" onClick={closeMenu}>
-              Iniciar sesión
-            </Link>
-            <Link to="/register" className="header__button header__button--primary" onClick={closeMenu}>
-              Crear cuenta
-            </Link>
-          </div>
+          {/* Mientras se valida la sesión no mostramos botones para evitar un "parpadeo". */}
+          {!isLoading && (
+            <div className="header__actions">
+              {isAuthenticated ? (
+                <>
+                  <p className="header__user">
+                    {user.name}
+                    <span className="header__role">{isAdmin ? 'Admin' : 'Usuario'}</span>
+                  </p>
+                  <button type="button" className="header__button" onClick={handleLogout}>
+                    Cerrar sesión
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link to="/login" className="header__button" onClick={closeMenu}>
+                    Iniciar sesión
+                  </Link>
+                  <Link to="/register" className="header__button header__button--primary" onClick={closeMenu}>
+                    Crear cuenta
+                  </Link>
+                </>
+              )}
+            </div>
+          )}
         </nav>
       </div>
     </header>

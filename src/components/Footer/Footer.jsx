@@ -28,7 +28,7 @@ function Footer() {
       <div className="footer__inner container">
         <section className="footer__brand">
           <p className="footer__logo">Turing Tickets</p>
-          <p className="footer__text">Soporte TI sin fricción: levanta, da seguimiento y resuelve incidencias.</p>
+          <p className="footer__text">Soporte TI para empresas: levanta, da seguimiento a incidencias.</p>
         </section>
 
         {COLUMNS.map((column) => (
